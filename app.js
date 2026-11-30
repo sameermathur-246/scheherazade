@@ -79,7 +79,7 @@ function playOpening(resetScroll = true) {
 $('#enter-collection').addEventListener('click', enterCollection);
 $$('.replay-opening').forEach(b => b.addEventListener('click', () => playOpening()));
 if (isReload) playOpening();
-else if (!reducedMotion.matches && !location.hash) playOpening(false);
+else if (!location.hash || location.hash === '#home') playOpening(false);
 else root.classList.add('collection-open');
 opening.addEventListener('keydown', e => { if (e.key === 'Escape') enterCollection(); if(e.key === 'Tab') { e.preventDefault(); $('#enter-collection').focus(); } });
 reducedMotion.addEventListener('change', event => {
