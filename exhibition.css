@@ -3,7 +3,7 @@ body {
   background-color: var(--paper);
 }
 
-main > .section {
+:is(main > .section, .scene-flow > .section) {
   min-height: 100svh;
   padding-block: clamp(28px, 5svh, 58px);
   background-image:
@@ -117,7 +117,7 @@ main h2 { font-size: var(--exhibit-title); line-height: 1.03; letter-spacing: -.
 .music-staff i:nth-child(4) { --note-x: 64%; --note-y: 13px; }
 .music-staff i:nth-child(5) { --note-x: 83%; --note-y: 6px; }
 
-main > .performance-stage {
+:is(main > .performance-stage, .scene-flow > .performance-stage) {
   position: relative;
   isolation: isolate;
   align-items: flex-end;
@@ -282,7 +282,7 @@ a.journal-card:is(:hover, :focus-visible) .journal-caption {
 }
 
 body { background-image: url("assets/img/grain.png"); }
-main > .section, .gallery-hero, .opening, .mobile-menu, .site-footer {
+:is(main > .section, .scene-flow > .section), .gallery-hero, .opening, .mobile-menu, .site-footer {
   background-image: url("assets/img/grain.png");
 }
 .performance-stage::after {
@@ -315,12 +315,12 @@ main > .section, .gallery-hero, .opening, .mobile-menu, .site-footer {
 .journal-card:first-child img { object-position: center 54%; }
 .journal-card:last-child img { object-position: center 46%; }
 
-#about {
+:is(.inner-page #about, #about > .about) {
   position: relative;
   isolation: isolate;
   background-color: var(--surface);
 }
-#about::before {
+:is(.inner-page #about, #about > .about)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -329,7 +329,7 @@ main > .section, .gallery-hero, .opening, .mobile-menu, .site-footer {
   opacity: .022;
   pointer-events: none;
 }
-html[data-theme="light"] #about::before { filter: invert(1); opacity: .025; }
+html[data-theme="light"] :is(.inner-page #about, #about > .about)::before { filter: invert(1); opacity: .025; }
 .collective-heading {
   display: flex;
   align-items: end;

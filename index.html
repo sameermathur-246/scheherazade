@@ -4,21 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scheherazade — Culture, in conversation.</title>
 <meta name="description" content="A South African music organisation and arts collective. Performances, publications and cultural projects that bring stories and traditions into conversation.">
-<meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#F7F4ED">
+<meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#171917">
 <meta property="og:title" content="Scheherazade — Culture, in conversation."><meta property="og:description" content="Music. Art. Culture. A South African arts collective building cultural bridges through the arts."><meta property="og:type" content="website">
 <link rel="icon" href="assets/img/emblem.png"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="preload" href="assets/img/strings.webp" as="image"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="exhibition.css?v=portrait-sizing">
+<link rel="preload" href="assets/img/board-garden-scene.webp" as="image"><link rel="stylesheet" href="gallery.css?v=brand"><link rel="stylesheet" href="exhibition.css?v=panels">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("scheherazade-theme")||"dark"}catch(e){}</script>
 
-<script type="module" src="assets/motion/motion.js"></script><script type="module" src="assets/moments/moments.js"></script><script defer src="app.js?v=editorial-credits"></script>
-<noscript><style>.opening{display:none!important}.hero-statement,.work-frame{opacity:1!important;transform:none!important}</style></noscript>
+<script type="module" src="assets/motion/motion.js"></script><script type="module" src="assets/moments/moments.js"></script><script defer src="app.js?v=reload-opening"></script>
+<noscript><style>.opening{display:none!important}</style></noscript>
+<link rel="stylesheet" href="iteration-two.css?v=journal-lift">
+<script defer src="iteration-two.js?v=journal-lift"></script>
 </head>
-<body>
-<div class="opening" id="opening" tabindex="-1" role="dialog" aria-modal="true" aria-label="Welcome to Scheherazade">
-  <div class="opening-meta"><span>SCHEHERAZADE.</span><span>A MEETING OF WORLDS</span></div>
-  <div class="opening-centre"><div class="opening-orbit"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><path id="opening-ring" d="M 150,150 m -132,0 a 132,132 0 1,1 264,0 a 132,132 0 1,1 -264,0"/></defs><text><textPath href="#opening-ring" textLength="829">MUSIC · ART · CULTURE · MUSIC · ART · CULTURE · </textPath></text></svg><img src="assets/img/emblem.png" width="194" height="119" alt=""></div><p>Every story begins<br><em>with a meeting.</em></p></div>
-  <button class="opening-enter" id="enter-collection">Enter the collection <span aria-hidden="true">↗</span></button>
-  <div class="opening-line" aria-hidden="true"></div>
+<body class="iteration-two">
+<div class="opening" id="opening" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Welcome to Scheherazade">
+  <div class="opening-reel" aria-hidden="true">
+    <div class="opening-type"><span>Scheherazade.</span><span>Scheherazade.</span><span>Scheherazade.</span></div>
+    <div class="opening-prints">
+      <img src="assets/img/procession.webp" alt="" style="--x:-29%;--y:10%;--w:12%;--depth:.6;--beat:0">
+      <img src="assets/img/ballet.webp" alt="" style="--x:-20%;--y:-14%;--w:24%;--depth:.8;--beat:1">
+      <img src="assets/img/turning-dancer.webp" alt="" style="--x:-12%;--y:22%;--w:18%;--depth:.7;--beat:2">
+      <img src="assets/img/tapestry-chintz.webp" alt="" style="--x:0%;--y:-15%;--w:19%;--depth:.75;--beat:3">
+      <img src="assets/img/v2-folio.webp" alt="" style="--x:11%;--y:17%;--w:20%;--depth:.86;--beat:4">
+      <img src="assets/img/fig-ensemble.webp" alt="" style="--x:24%;--y:-9%;--w:23%;--depth:.64;--beat:5">
+      <img src="assets/img/bowed-strings.webp" alt="" style="--x:37%;--y:11%;--w:13%;--depth:.7;--beat:6">
+    </div>
+    <span class="opening-wordmark">Scheherazade<span>.</span></span>
+  </div>
+  <button class="opening-enter" id="enter-collection">Skip opening <span aria-hidden="true">↗</span></button>
 </div>
 <!-- South African cultural collective. The supplied brand, atmospheric hero and editorial structure take precedence over randomized layout defaults. -->
 <a class="skip" href="#main">Skip to content</a>
@@ -29,41 +41,161 @@
 </header>
 <div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a href="./events/">What’s on</a><a href="./archive/">Archive</a><a href="./gallery/">Gallery</a><a href="./about/">About</a><a href="./contact/">Contact</a><a href="#journal">Journal</a><button class="replay-opening">Replay opening</button></nav><p>South Africa. In conversation with the world.</p></div>
 <main id="main">
-<section class="hero gallery-hero" id="home" aria-labelledby="hero-title">
-<div class="gallery-space" id="gallery-space" aria-label="A collection of musical and artistic encounters">
- <button class="floating-work work-orchestra" data-gallery="orchestra" data-depth="0.65" aria-label="View In the company of an orchestra"><span class="work-frame" style="--print-ratio: 1.499353"><img src="assets/img/orchestra.webp" width="1159" height="773" alt="An orchestra bathed in amber stage light" fetchpriority="high"></span><span class="work-hover">Music, in company <i>↗</i></span></button>
- <button class="floating-work work-strings" data-gallery="hanging-strings" data-depth="-0.75" aria-label="View Hanging string instruments"><span class="work-frame" style="--print-ratio: 0.752083"><img src="assets/img/hanging-strings.webp" width="361" height="480" alt="String instruments suspended in a display"></span></button>
- <button class="floating-work work-ballet" data-gallery="ballet" data-depth="0.8" aria-label="View Movement on stage"><span class="work-frame" style="--print-ratio: 1.500448"><img src="assets/img/ballet.webp" width="1676" height="1117" alt="Ballet dancers suspended in blue light" fetchpriority="high"></span><span class="work-hover">A language of movement <i>↗</i></span></button>
- <button class="floating-work work-movement" data-gallery="procession" data-depth="0.9" aria-label="View Gathering"><span class="work-frame" style="--print-ratio: 0.666667"><img src="assets/img/procession.webp" width="320" height="480" alt="A gathering seen from overhead"></span></button>
- <button class="floating-work work-rhythm" data-gallery="hand-drum" data-depth="0.9" aria-label="View Hand drum"><span class="work-frame" style="--print-ratio: 0.751152"><img src="assets/img/hand-drum.webp" width="326" height="434" alt="A musician playing a hand drum"></span></button>
- <button class="floating-work work-drum" data-gallery="tabla" data-depth="0.9" aria-label="View Tabla"><span class="work-frame" style="--print-ratio: 0.756250"><img src="assets/img/tabla.webp" width="363" height="480" alt="Hands playing tabla drums"></span></button>
- <button class="floating-work work-voice" data-gallery="voice-detail" data-depth="0.6" aria-label="View Voice"><span class="work-frame" style="--print-ratio: 1.311321"><img src="assets/img/voice-detail.webp" width="139" height="106" alt="A singer at a microphone"></span></button>
- <button class="floating-work work-ensemble" data-gallery="fig-ensemble" data-depth="-0.75" aria-label="View Ensemble"><span class="work-frame" style="--print-ratio: 1.200704"><img src="assets/img/fig-ensemble.webp" width="341" height="284" alt="A seated ensemble performing together"></span></button>
- <button class="floating-work work-gesture" data-gallery="turning-dancer" data-depth="0.9" aria-label="View Turning dancer"><span class="work-frame" style="--print-ratio: 0.666016"><img src="assets/img/turning-dancer.webp" width="341" height="512" alt="A dancer turning in golden light"></span></button>
- <button class="floating-work work-high-note" data-gallery="drum-circle" data-depth="-0.75" aria-label="View Drum circle"><span class="work-frame" style="--print-ratio: 0.562500"><img src="assets/img/drum-circle.webp" width="270" height="480" alt="Hands and drums seen from above"></span></button>
- <button class="floating-work work-low-note" data-gallery="bowed-strings" data-depth="-0.75" aria-label="View Bowed strings"><span class="work-frame" style="--print-ratio: 0.754167"><img src="assets/img/bowed-strings.webp" width="362" height="480" alt="A close view of fingers on a string instrument"></span></button>
-</div>
-<div class="hero-statement"><h1 id="hero-title"><em>Culture,</em><span>in conversation.</span></h1><p class="hero-description">A South African music and arts collective.</p><a href="#archive" class="gallery-enter">Explore the archive <span aria-hidden="true">↓</span></a></div>
-<div class="hero-bottom-line"><button class="replay-opening">Replay opening</button><a href="#about" class="gallery-scroll" aria-label="Scroll to About"><span class="scroll-orbit" aria-hidden="true">↓</span></a></div>
-</section>
-<section class="section about" id="about" aria-labelledby="about-title">
-<div class="wrap collective-spread">
-  <div class="collective-heading">
-    <h2 id="about-title">Shared <em>traditions.</em></h2>
-    <a class="text-link" href="./about/">About the collective <span aria-hidden="true">↗</span></a>
+<div class="scene-flow" tabindex="-1" id="home">
+<section class="scene-panel hero tapestry-hero" aria-labelledby="hero-title">
+  <div class="tapestry-art" aria-hidden="true">
+    <div class="tapestry-cloth"></div>
   </div>
-  <div class="collection-prints" role="group" aria-label="Explore images of rhythm, movement and gathering">
-<button type="button" class="collection-print" aria-haspopup="dialog" aria-controls="collection-dialog" aria-pressed="true"><img src="assets/img/tabla.webp" alt="Hands playing tabla drums" loading="lazy"><span>Rhythm</span></button>
-<button type="button" class="collection-print" aria-haspopup="dialog" aria-controls="collection-dialog" aria-pressed="false"><img src="assets/img/turning-dancer.webp" alt="A dancer turning in golden light" loading="lazy"><span>Movement</span></button>
-<button type="button" class="collection-print" aria-haspopup="dialog" aria-controls="collection-dialog" aria-pressed="false"><img src="assets/img/fig-ensemble.webp" alt="A seated ensemble performs together" loading="lazy"><span>Gathering</span></button>
+  <div class="tapestry-shade" aria-hidden="true"></div>
+  <div class="hero-motifs" aria-hidden="true">
+    <div class="hero-plane hero-plane-back" data-pace="240">
+      <img class="hero-motif motif-painted-irises" src="assets/img/board-painted-irises.webp" alt="" style="--mobile-x:19%;--mobile-y:35%;--x:23%;--y:38%;--size:25vw;--r:-13deg;--flip:1;--out-x:-31vw;--out-y:-24vh;--layer:1">
+      <img class="hero-motif motif-botanical-cello" src="assets/img/board-botanical-cello.webp" alt="" style="--mobile-x:83%;--mobile-y:37%;--x:77%;--y:38%;--size:23vw;--r:9deg;--flip:1;--out-x:36vw;--out-y:-26vh;--layer:2">
+      <img class="hero-motif motif-illustrated-violin" src="assets/img/board-illustrated-violin.webp" alt="" style="--mobile-x:20%;--mobile-y:69%;--x:26%;--y:69%;--size:23vw;--r:-14deg;--flip:1;--out-x:-39vw;--out-y:21vh;--layer:3">
+      <img class="hero-motif motif-floral-saxophone" src="assets/img/board-floral-saxophone.webp" alt="" style="--mobile-x:82%;--mobile-y:68%;--x:73%;--y:71%;--size:25vw;--r:13deg;--flip:1;--out-x:40vw;--out-y:19vh;--layer:4">
+    </div>
+    <div class="hero-plane hero-plane-middle" data-pace="145">
+      <img class="hero-motif motif-butterfly" src="assets/img/board-butterfly.webp" alt="" style="--mobile-x:29%;--mobile-y:21%;--x:28%;--y:23%;--size:18vw;--r:-15deg;--flip:1;--out-x:-23vw;--out-y:-32vh;--layer:5">
+      <img class="hero-motif motif-score-lily" src="assets/img/board-score-lily.webp" alt="" style="--mobile-x:72%;--mobile-y:24%;--x:71%;--y:26%;--size:17vw;--r:12deg;--flip:1;--out-x:21vw;--out-y:-35vh;--layer:6">
+      <img class="hero-motif motif-spring-scroll" src="assets/img/board-spring-scroll.webp" alt="" style="--mobile-x:92%;--mobile-y:60%;--x:84%;--y:58%;--size:22vw;--r:10deg;--flip:1;--out-x:30vw;--out-y:24vh;--layer:8">
+    </div>
+    <div class="hero-plane hero-plane-front" data-pace="78">
+      <img class="hero-motif motif-painted-poppy" src="assets/img/board-painted-poppy.webp" alt="" style="--mobile-x:2%;--mobile-y:7%;--x:5%;--y:10%;--size:32vw;--r:-8deg;--flip:1;--out-x:-40vw;--out-y:-24vh;--layer:7">
+      <img class="hero-motif motif-lily-gramophone" src="assets/img/board-lily-gramophone.webp" alt="" style="--mobile-x:5%;--mobile-y:95%;--x:7%;--y:94%;--size:29vw;--r:-8deg;--flip:1;--out-x:-24vw;--out-y:41vh;--layer:9">
+      <img class="hero-motif motif-floral-guitar" src="assets/img/board-floral-guitar.webp" alt="" style="--mobile-x:96%;--mobile-y:93%;--x:95%;--y:91%;--size:32vw;--r:18deg;--flip:1;--out-x:38vw;--out-y:34vh;--layer:10">
+    </div>
+  </div>
+  <div class="tapestry-statement">
+    <h1 id="hero-title" tabindex="-1"><em>Culture,</em><br>in conversation.</h1>
+    <p>A South African music and arts collective.</p>
+    <a href="#encounters" class="tapestry-enter">Explore the collection <span aria-hidden="true">↓</span></a>
+  </div>
+  <button class="replay-opening tapestry-replay">Replay opening</button>
+  <button type="button" class="tapestry-replay tapestry-tilt" aria-pressed="false" hidden>Enable tilt</button>
+</section>
+</div>
+
+<div class="scene-flow" tabindex="-1" id="encounters">
+<section class="scene-panel montage-chapter" aria-labelledby="encounters-title">
+  <div class="encounters-folds" aria-hidden="true"><span></span><span></span></div>
+  <div class="montage-header wrap">
+    <div><h2 id="encounters-title">In <em>motion.</em></h2><p>Music, dance and the energy of gathering.</p></div>
+  </div>
+  <div class="montage-window" tabindex="0" role="region" aria-label="Encounters image strip. Use the arrow keys to browse.">
+    <div class="montage-track"><div class="montage-band">
+          <figure class="montage-print" style="--print-ratio:1.20070; --print-size:0.74; --print-offset:0.19">
+            <img src="assets/img/fig-ensemble.webp" width="341" height="284" alt="A seated ensemble performing together" loading="lazy" decoding="async">
+            <figcaption>Live performance</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:0.66602; --print-size:1; --print-offset:0">
+            <img src="assets/img/turning-dancer.webp" width="341" height="512" alt="A dancer turning in golden light" loading="lazy" decoding="async">
+            <figcaption>Dance</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:0.75625; --print-size:0.79; --print-offset:0.17">
+            <img src="assets/img/tabla.webp" width="363" height="480" alt="Hands playing tabla drums" loading="lazy" decoding="async">
+            <figcaption>Music</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:0.66667; --print-size:1.1; --print-offset:0.01">
+            <img src="assets/img/procession.webp" width="320" height="480" alt="A gathering seen from overhead" loading="lazy" decoding="async">
+            <figcaption>Festivals</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:1.50045; --print-size:0.69; --print-offset:0.24">
+            <img src="assets/img/ballet.webp" width="1676" height="1117" alt="Dancers on a blue-lit stage" loading="lazy" decoding="async">
+            <figcaption>Dance</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:1.49935; --print-size:0.85; --print-offset:0.12">
+            <img src="assets/img/orchestra.webp" width="1159" height="773" alt="An orchestra in amber stage light" loading="lazy" decoding="async">
+            <figcaption>Live performance</figcaption>
+          </figure>
+          <figure class="montage-print" style="--print-ratio:0.75417; --print-size:0.83; --print-offset:0.17">
+            <img src="assets/img/bowed-strings.webp" width="362" height="480" alt="A close view of fingers on a string instrument" loading="lazy" decoding="async">
+            <figcaption>Music</figcaption>
+          </figure>
+    </div></div>
+  </div>
+    <div class="montage-controls" role="group" aria-label="Browse encounters">
+      <button type="button" data-step="-1" aria-label="Previous images">‹</button>
+      <button type="button" data-autoplay aria-pressed="false">Pause</button>
+      <button type="button" data-step="1" aria-label="Next images">›</button>
+    </div>
+</section>
+</div>
+<div class="scene-flow" tabindex="-1" id="forms">
+<section class="scene-panel montage-chapter" aria-labelledby="forms-title">
+  <div class="montage-shimmer" aria-hidden="true"></div>
+  <div class="montage-header wrap">
+    <div><h2 id="forms-title">Between <em>forms.</em></h2><p>Event collections and programme highlights.</p></div>
+    <div class="montage-controls" role="group" aria-label="Browse forms">
+      <button type="button" data-step="-1" aria-label="Previous images">‹</button>
+      <button type="button" data-step="1" aria-label="Next images">›</button>
+    </div>
+  </div>
+  <div class="montage-window event-window" tabindex="0" role="region" aria-label="Event collections. Use the arrow keys to browse.">
+    <div class="montage-track"><div class="montage-band">
+      <figure class="montage-print"><button type="button" class="forms-work" data-event="./archive/movement-on-stage/" data-photos="movement,turning-dancer" aria-label="Open Movement on stage" aria-pressed="false"><img src="assets/img/ballet.webp" alt="" loading="lazy"></button><figcaption>Movement on stage</figcaption></figure>
+      <figure class="montage-print"><button type="button" class="forms-work" data-event="./archive/a-dialogue-in-movement/" data-photos="procession,turning-dancer" aria-label="Open A dialogue in movement" aria-pressed="false"><img src="assets/img/movement.webp" alt="" loading="lazy"></button><figcaption>A dialogue in movement</figcaption></figure>
+      <figure class="montage-print"><button type="button" class="forms-work" data-event="./archive/rhythm-and-memory/" data-photos="tabla,bowed-strings" aria-label="Open Rhythm and memory" aria-pressed="false"><img src="assets/img/rhythm.webp" alt="" loading="lazy"></button><figcaption>Rhythm and memory</figcaption></figure>
+      <figure class="montage-print"><button type="button" class="forms-work" data-event="./events/" data-photos="fig-ensemble,hanging-strings" aria-label="Open Upcoming events" aria-pressed="false"><img src="assets/img/orchestra.webp" alt="" loading="lazy"></button><figcaption>Upcoming events</figcaption></figure>
+    </div></div>
+  </div>
+  <div class="event-actions" hidden>
+    <button type="button" data-close-event>Back to collections</button>
+    <a class="event-details" href="./events/">View event details <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</div>
+<div class="scene-flow" tabindex="-1" id="about">
+<section class="scene-panel section about" aria-labelledby="about-title">
+<div class="traditions-window">
+  <div class="traditions-track">
+    <figure class="traditions-slide">
+      <button type="button" class="forms-work" aria-label="Expand Rhythm"><img src="assets/img/tabla.webp" alt="Hands playing tabla drums beside a string instrument"></button>
+      <figcaption>Rhythm</figcaption>
+    </figure>
+    <figure class="traditions-slide">
+      <button type="button" class="forms-work" aria-label="Expand Movement"><img src="assets/img/turning-dancer.webp" alt="A dancer turning in golden light" loading="lazy"></button>
+      <figcaption>Movement</figcaption>
+    </figure>
+    <figure class="traditions-slide">
+      <button type="button" class="forms-work" aria-label="Expand Gathering"><img src="assets/img/fig-ensemble.webp" alt="A seated ensemble performing together" loading="lazy"></button>
+      <figcaption>Gathering</figcaption>
+    </figure>
   </div>
 </div>
+<svg class="traditions-dial" viewBox="0 0 160 160" aria-hidden="true">
+  <defs><path id="traditions-curve" d="M 10 80 A 70 70 0 1 1 150 80 A 70 70 0 1 1 10 80"></path></defs>
+  <circle cx="80" cy="80" r="53"></circle>
+  <text text-anchor="middle"><textPath href="#traditions-curve" startOffset="12.5%">Rhythm</textPath><textPath href="#traditions-curve" startOffset="45.833%">Movement</textPath><textPath href="#traditions-curve" startOffset="79.166%">Gathering</textPath></text>
+</svg>
+<div class="wrap collective-heading traditions-heading">
+  <h2 id="about-title">Shared <em>traditions.</em></h2>
+  <a class="text-link" href="./about/">About the collective <span aria-hidden="true">↗</span></a>
+</div>
+  <dialog class="forms-focus" aria-label="Artwork view">
+    <button type="button" class="forms-overview">Back to overview</button>
+    <img alt="">
+    <p></p>
+    <div class="forms-thumbnails" role="group" aria-label="Choose another artwork"></div>
+  </dialog>
 </section>
-<section class="section programme performance-stage" id="whats-on" aria-labelledby="programme-title">
-<button class="stage-photo image-button" data-gallery="orchestra" aria-label="View orchestral performance photograph"><img src="assets/img/orchestra.webp" width="1159" height="773" alt="An orchestra seen from the string section in warm stage light" loading="lazy"></button>
+</div>
+<div class="scene-flow" tabindex="-1" id="whats-on">
+<section class="scene-panel section programme performance-stage" aria-labelledby="programme-title">
+<div class="stage-screen">
+  <button class="stage-photo image-button" data-stage-panel="orchestra" data-gallery="orchestra" aria-label="View orchestra photograph"><img src="assets/img/orchestra.webp" width="1159" height="773" alt="An orchestra seen from the string section in warm stage light" loading="lazy"></button>
+  <button class="stage-photo image-button" data-stage-panel="ballet" data-gallery="ballet" aria-label="View ballet photograph" hidden><img src="assets/img/ballet.webp" width="1676" height="1117" alt="Ballet dancers on a blue-lit stage" loading="lazy"></button>
+  <button class="stage-photo image-button" data-stage-panel="procession" data-gallery="procession" aria-label="View gathering photograph" hidden><img src="assets/img/procession.webp" width="320" height="480" alt="A gathering seen from overhead" loading="lazy"></button>
+</div>
 <div class="stage-copy"><h2 id="programme-title">What’s <em>on.</em></h2><a class="text-link" href="./events/">View the programme <span aria-hidden="true">↗</span></a></div>
+<div class="stage-select" role="group" aria-label="Choose a programme photograph">
+  <button type="button" data-stage-choice="orchestra" aria-pressed="true"><img src="assets/img/orchestra.webp" alt=""><span class="stage-choice-name">Music</span></button>
+  <button type="button" data-stage-choice="ballet" aria-pressed="false"><img src="assets/img/ballet.webp" alt=""><span class="stage-choice-name">Dance</span></button>
+  <button type="button" data-stage-choice="procession" aria-pressed="false"><img src="assets/img/procession.webp" alt=""><span class="stage-choice-name">Gathering</span></button>
+</div>
 </section>
-<section class="section journal" id="journal" aria-labelledby="journal-title"><div class="wrap">
+</div>
+<div class="scene-flow" tabindex="-1" id="journal">
+<section class="scene-panel section journal" aria-labelledby="journal-title"><div class="wrap">
 <div class="section-heading"><h2 id="journal-title">The <em>journal.</em></h2></div>
 <div class="journal-grid">
 <article class="journal-card">
@@ -73,22 +205,17 @@
 <div class="journal-image"><img src="assets/img/tabla.webp" alt="" loading="lazy"></div>
 <div class="journal-caption"><div><p>ITHRAEYAT</p><h3>Stories across borders.</h3></div></div></article>
 </div></div></section>
-<section class="section archive" id="archive" aria-labelledby="archive-title"><div class="wrap">
+</div>
+<div class="scene-flow" tabindex="-1" id="archive">
+<section class="scene-panel section archive" aria-labelledby="archive-title"><div class="wrap">
 <div class="section-heading"><h2 id="archive-title">The living <em>archive.</em></h2></div>
 <div class="archive-filters" role="group" aria-label="Filter archive photographs"><button aria-pressed="true" data-filter="all">All stories</button><button aria-pressed="false" data-filter="performance">On stage</button><button aria-pressed="false" data-filter="process">In the making</button></div>
 <div class="archive-grid"><article class="archive-card card" data-category="performance"><a class="image-button" href="./archive/movement-on-stage/"><div class="archive-image"><img src="assets/img/ballet.webp" alt="Ballet dancers in blue light" loading="lazy"></div><div class="card-info"><h3>Movement on stage <span aria-hidden="true">+</span></h3></div></a></article>
 <article class="archive-card card" data-category="process"><a class="image-button" href="./archive/a-dialogue-in-movement/"><div class="archive-image"><img src="assets/img/movement.webp" alt="Contemporary dancers in a connected group" loading="lazy"></div><div class="card-info"><h3>A dialogue in movement <span aria-hidden="true">+</span></h3></div></a></article>
 <article class="archive-card card" data-category="process"><a class="image-button" href="./archive/rhythm-and-memory/"><div class="archive-image"><img src="assets/img/rhythm.webp" alt="A drum and harmonium played together" loading="lazy"></div><div class="card-info"><h3>Rhythm and memory <span aria-hidden="true">+</span></h3></div></a></article></div></div></section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap"><a class="footer-brand" href="#home">SCHEHERAZADE.</a><div class="footer-links"><a href="#whats-on">What’s on</a><a href="#archive">Archive</a><a href="#journal">Journal</a><a href="#about">About</a><a href="./gallery/">Gallery</a><a href="./contact/">Contact</a><button data-open="credits">Image credits</button></div><div class="footer-bottom"><span>© <span id="year">2026</span> Scheherazade</span><a href="#home">Back to top ↑</a></div></div></footer>
-<dialog id="collection-dialog" aria-labelledby="collection-dialog-title" aria-describedby="collection-dialog-description">
-  <button class="dialog-close" aria-label="Close image details" autofocus>×</button>
-  <img class="collection-dialog-image" alt="">
-  <div class="collection-dialog-copy">
-    <h2 id="collection-dialog-title"></h2>
-    <p id="collection-dialog-description"></p>
-  </div>
-</dialog>
 <dialog id="content-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
 <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-title"><button class="dialog-close" aria-label="Close photograph">×</button><div class="gallery-image-wrap"><img id="gallery-image" src="assets/img/ballet.webp" alt=""></div><div class="gallery-bar"><div><span class="eyebrow" id="gallery-category"></span><h2 id="gallery-title"></h2></div><div class="gallery-controls"><button id="gallery-prev" aria-label="Previous photograph">←</button><span id="gallery-count"></span><button id="gallery-next" aria-label="Next photograph">→</button></div></div></dialog>
 </body></html>
