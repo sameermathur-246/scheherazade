@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheherazade Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#211e1a;font:15px/1.45 system-ui}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 24px;background:#211e1a;color:#fff}h1,h2{font-family:Georgia;line-height:1.1;margin:0}h1{font-size:25px}h2{font-size:29px}button,input,textarea,select{font:inherit}button,.file{cursor:pointer;padding:9px 13px;border:1px solid #c6bbab;border-radius:7px;background:#fffaf1;color:#211e1a}.primary{background:#a64634;color:white;border-color:#a64634}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a64634;outline-offset:3px}main{display:grid;grid-template-columns:minmax(300px,400px) 1fr;min-height:calc(100vh - 68px)}.panel{padding:22px;border-right:1px solid #cfc5b5}.controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}.controls button[aria-pressed=true]{background:#263c58;color:#fff}#fields label{display:block;margin:15px 0;font-weight:600}input:not([type=file]),textarea,select{display:block;width:100%;padding:9px;margin-top:5px;background:#fffaf1;border:1px solid #a89d8d;border-radius:5px;color:inherit}input[type=file]{display:block;max-width:100%;font-size:13px;margin-top:8px}textarea{min-height:85px;resize:vertical}.preview{padding:18px;background:#e7dfd1;text-align:center}.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.preview-tools select{width:auto;margin:0}iframe{width:100%;height:calc(100vh - 145px);min-height:440px;background:#fff;border:1px solid #bfb2a0;border-radius:7px}.phone iframe{max-width:390px}.thumb{display:block;max-width:100%;max-height:170px;margin:10px 0;border-radius:6px}.status{color:#62564a}.actions{display:flex;flex-wrap:wrap;gap:8px}.empty{font-family:Georgia;font-size:24px;margin:23vh auto 0;max-width:370px}hr{border:0;border-top:1px solid #cfc5b5;margin:18px 0}[hidden]{display:none!important}@media(max-width:850px){main{grid-template-columns:1fr}.panel{border-right:0}.preview iframe{height:680px}header{padding:14px}}
+</style>
+<header><h1>Scheherazade Studio</h1><div class="actions"><button id="connect">Connect website file</button><button id="save" class="primary" disabled>Save to website file</button><button id="export" disabled>Download website</button></div></header>
+<main><aside class="panel"><h2>Edit the website</h2><p class="status" id="status" role="status">Connect the V7 index.html file. Changes appear in the preview as you edit.</p>
+<label class="file" id="fallback" hidden>Open website file<input type="file" accept=".html" id="file"></label>
+<div id="workspace" hidden><nav class="controls" aria-label="Content sections" id="sections"></nav><div id="fields"></div></div></aside>
+<section class="preview" aria-label="Website preview"><div class="preview-tools"><strong>Live preview</strong><label><select aria-label="Preview size" id="size"><option value="">Desktop</option><option value="phone">Mobile</option></select></label></div><p class="empty" id="empty">Your website preview will appear here.</p><iframe title="Scheherazade website preview" sandbox="allow-scripts allow-popups" hidden></iframe></section></main>
+<script>
+const q=s=>document.querySelector(s), status=q('#status'), frame=q('iframe'), fields=q('#fields');
+const groups={home:'Homepage',events:'Events',articles:'Stories',projects:'Archive',galleryUploads:'Gallery',about:'About'};
+const captions=['Performance','Portraits','People','Details'];
+const originalLandings=['orchestra','movement','rhythm'];
+let source='',match,data,handle,section='home',route='home',selection=0,url='',timer,dirty=false,session=0,originalGallery='dance';
+const escapeHTML=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function markup(){
+ const json=JSON.stringify(data,(k,v)=>typeof v==='string'&&!['src','booking','url'].includes(k)?escapeHTML(v):v,2).replaceAll('<','\\u003c');
+ const offset=match.index+match[0].indexOf('>')+1;
+ return source.slice(0,offset)+'\n'+json+'\n'+source.slice(offset+match[1].length);
+}
+function preview(){
+ clearTimeout(timer);
+ if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(new Blob([markup()],{type:'text/html'}));
+ frame.src=url+'#'+route;
+}
+function changed(){dirty=true;status.textContent='Draft has unsaved changes.';clearTimeout(timer);timer=setTimeout(preview,420)}
+function element(parent,tag,text){const el=document.createElement(tag);if(text)el.textContent=text;parent.append(el);return el}
+function field(obj,key,label,multi=false){
+ const wrap=element(fields,'label',label), input=element(wrap,multi?'textarea':'input');
+ input.value=obj[key]||'';
+ if(['booking','url'].includes(key))input.type='url';
+ input.oninput=()=>{
+ if(input.type==='url'&&input.value&&!/^https:\/\/[^\s"'<>]+$/i.test(input.value)){input.setCustomValidity('Enter a valid HTTPS link.');return}
+ input.setCustomValidity('');obj[key]=input.value;changed()
+ };
+}
+function select(parent,label,options,value,onchange){
+ const el=element(element(parent,'label',label),'select');
+ for(const [v,t] of options){const o=element(el,'option',t);o.value=v}
+ el.value=value;el.onchange=()=>onchange(el.value);return el;
+}
+function photo(getKey,setKey,label){
+ const wrap=element(fields,'label',label), input=element(wrap,'input');
+ input.type='file';input.accept='image/jpeg,image/png,image/webp,image/avif,image/gif';
+ const img=element(fields,'img');img.className='thumb';img.alt='Uploaded image preview';
+ const refresh=()=>{const m=data.media[getKey()];img.hidden=!m;if(m)img.src=m.src;alt.value=m?.alt||'';alt.disabled=!m};
+ const alt=element(element(fields,'label','Image description'),'input');
+ alt.oninput=()=>{data.media[getKey()].alt=alt.value;changed()};
+ refresh();
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  const stamp=session;
+  try{
+   const bitmap=await createImageBitmap(file);
+   const scale=Math.min(1,1440/Math.max(bitmap.width,bitmap.height)), canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext('2d');ctx.fillStyle='#f6f1e7';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+   if(stamp!==session)return;
+   const key=getKey()?.startsWith('upload-')?getKey():setKey?'upload-'+crypto.randomUUID():getKey();
+   data.media[key]={src:canvas.toDataURL('image/jpeg',.86),alt:data.media[key]?.alt||file.name.replace(/\.[^.]+$/,'').replaceAll(/[-_]/g,' ')};
+   if(setKey)setKey(key);refresh();changed();
+  }catch{status.textContent='That image could not be read. Try a JPEG, PNG or WebP file.'}
+ };
+}
+function render(){
+ fields.replaceChildren();q('#sections').replaceChildren();
+ for(const [key,name] of Object.entries(groups)){const b=element(q('#sections'),'button',name);b.setAttribute('aria-pressed',section===key);b.onclick=()=>{section=key;selection=0;render()}}
+ if(section==='home'){
+  route='home';field(data.home,'lead','Hero italic line');field(data.home,'title','Hero second line');field(data.home,'summary','Hero introduction',true);field(data,'announcement','Announcement · optional',true);
+  for(const [i,key] of originalLandings.entries())photo(()=>key,null,['Sound hero image','Movement hero image','Encounter hero image'][i]);
+ }else if(section==='about'){route='about';field(data.about,'title','Page heading');field(data.about,'body','About copy · blank lines separate paragraphs',true)}
+ else if(section==='galleryUploads'){
+  route='gallery';
+  if(data.galleryUploads.length){
+   select(fields,'Added images',data.galleryUploads.map((o,i)=>[String(i),data.media[o.image]?.alt||'Image '+(i+1)]),String(selection),v=>{selection=+v;render()});
+   const o=data.galleryUploads[selection];
+   select(fields,'Category',captions.map(x=>[x,x]),o.category,v=>{o.category=v;changed()});
+   photo(()=>o.image,v=>o.image=v,'Replace this image');
+   element(fields,'button','Remove from gallery').onclick=()=>{data.galleryUploads.splice(selection,1);delete data.media[o.image];selection=0;changed();render()};
+  } else element(fields,'p','Uploaded photos will appear in the gallery. The original images stay in place.');
+  const holder=element(fields,'div');element(holder,'hr');
+  let original=originalGallery;
+  select(holder,'Original gallery image',Object.entries({dance:'Dancer on stage',portrait:'String musician',orchestra:'Orchestra',feet:'Dancer’s feet',movement:'Movement ensemble',rhythm:'Percussion',audience:'Audience',ballet:'Ballet dancers',piano:'Pianist',conductor:'Conductor',shadow:'Musician silhouette',speaker:'Speaker',ensemble:'Chamber ensemble',hands:'Flute close-up',score:'Sheet music',salt4:'Salt of the Earth poster'}).map(([k,v])=>[k,v]),original,v=>{originalGallery=v;render()});
+  photo(()=>original,null,'Replace selected original image');
+  const entry={image:'',category:'Performance'};
+  photo(()=>entry.image,v=>{entry.image=v;data.galleryUploads.unshift(entry);selection=0;render()},'Add a gallery image');
+ }else{
+  const collection=data[section],type={events:'event',articles:'article',projects:'project'}[section],o=collection[selection];
+  select(fields,'Choose a record',collection.map((x,i)=>[String(i),x.title]),String(selection),v=>{selection=+v;render()});
+  route=type+'-'+o.id;
+  field(o,'title','Title');field(o,'description','Summary',true);
+  if(section==='events'){
+   field(o,'whenWhere',o.id===4?'Programme listing date and venue':'Date and venue');
+   if(o.id===4){field(o,'booking','Quicket booking link');field(o,'dateLabel','Event date');field(o,'showtimes','Showtimes');field(o,'venue','Venue');field(o,'presenters','Presenters')}
+   else{for(const [k,l] of [['artist','Artist'],['programme','Programme'],['access','Accessibility']])field(o,k,l,k==='programme')}
+  }
+  if(section==='articles'&&o.text)for(let i=0;i<o.text.length;i++)field(o.text,i,'Paragraph '+(i+1),true);
+  photo(()=>o.image,v=>o.image=v,'Replace the listing or cover image');
+  if(section==='events'&&o.id===4){photo(()=> 'salt1',null,'Replace homepage event poster');photo(()=> 'salt3',null,'Replace event detail poster');photo(()=> 'salt4',null,'Replace gallery campaign poster')}
+ }
+ preview();
+}
+async function load(file,connection){
+ const html=await file.text(), block=html.match(/<script id="collections" type="application\/json">([\s\S]*?)<\/script>/);
+ if(!block||!html.includes('galleryUploads.map'))throw new Error('Choose the index.html supplied with this Studio.');
+ const parsed=JSON.parse(block[1],(k,v)=>typeof v==='string'?v.replace(/&(amp|lt|gt|quot|#39);/g,(_,e)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"})[e]):v);
+ session++;source=html;match=block;data=parsed;handle=connection;section='home';selection=0;dirty=false;
+ q('#workspace').hidden=false;frame.hidden=false;q('#empty').hidden=true;q('#export').disabled=false;q('#save').disabled=!handle;
+ status.textContent=handle?'Connected to '+file.name+'. Save writes to this local file.':'Opened '+file.name+'. Download to save a revised copy.';
+ render();
+}
+q('#connect').onclick=async()=>{
+ if(dirty&&!confirm('Switch files and discard this unsaved draft?'))return;
+ if(!window.showOpenFilePicker){q('#fallback').hidden=false;q('#file').click();return}
+ try{const [h]=await showOpenFilePicker({types:[{description:'Scheherazade website',accept:{'text/html':['.html']}}]});await load(await h.getFile(),h)}
+ catch(e){if(e.name!=='AbortError'){q('#fallback').hidden=false;status.textContent=e.message}}
+};
+q('#file').onchange=async e=>{try{if(e.target.files[0])await load(e.target.files[0],null)}catch(e){status.textContent=e.message}};
+q('#save').onclick=async()=>{
+ try{const w=await handle.createWritable();await w.write(markup());await w.close();dirty=false;status.textContent='Saved to '+handle.name+'. Refresh the website to see your edits.'}catch{status.textContent='Local write was unavailable. Download the revised website to keep your changes.'}
+};
+q('#export').onclick=()=>{const u=URL.createObjectURL(new Blob([markup()],{type:'text/html'}));const a=element(document.body,'a');a.href=u;a.download='index.html';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);status.textContent='Revision downloaded. Upload it through your hosting workflow when ready.'};
+q('#size').onchange=e=>q('.preview').className='preview '+e.target.value;
+if(!window.showOpenFilePicker)q('#fallback').hidden=false;
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script></html>
