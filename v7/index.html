@@ -261,6 +261,41 @@ body:has(.landing) .landing{padding-top:112px}
 .folio .primary:hover,.navright .button:hover{background:var(--ink);border-color:var(--ink)}
 .folio .pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .minimal .textlink,.folio .textlink:hover{color:var(--accent)}
+</style><style id="shared-type">/* V7 shared page margins and type scale */
+:root{
+ --gutter:max(clamp(18px,4.5vw,84px),calc((100% - 1440px)/2));
+ --body:var(--sans);
+ --reading:400 clamp(16px,1.22vw,18px)/1.55 var(--sans);
+ --title:500 clamp(38px,7.25vw,110px)/1.02 var(--serif);
+ --subtitle:500 clamp(32px,4.9vw,76px)/1.06 var(--serif);
+ --minor:500 clamp(24px,2.45vw,38px)/1.12 var(--serif);
+}
+body :is(.navinner,.footer>.wrap,.v2-wrap,.pagehead>.wrap){
+ width:calc(100% - 2 * var(--gutter));max-width:none;padding-inline:0;margin-inline:auto
+}
+body main.folio :is(.page-top,.detail-cover-copy,.article-head,.article-image,.article-text),body main :is(.landing,.chapter-bar,.minimal,.page-top,.detail-cover-copy,.article-head,.article-image,.article-text),
+body main.folio .section{
+ box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding-inline:var(--gutter)
+}
+body main.folio :is(.section>.wrap,.page-top .inside){width:100%;max-width:none;padding-inline:0;margin-inline:0}
+body main .article-head{text-align:left}
+body main .article-head .crumb{justify-content:flex-start}
+body main :is(.article-text,.article-head,.minimal)>p{max-width:68ch;margin-inline:0}
+body main .article-text>*{max-width:68ch}
+body main :is(h1,h2,h3){overflow-wrap:anywhere;text-wrap:balance}
+body main h1{font:var(--title)!important;letter-spacing:-.045em!important}
+body main h2{font:var(--subtitle)!important;letter-spacing:-.04em!important}
+body main h3,body .footer h3{font:var(--minor)!important;letter-spacing:-.025em!important}
+body main :is(h1,h2,h3) em{font:inherit!important;font-style:italic!important;font-weight:400!important;letter-spacing:inherit!important}
+body main p,body .footer p,body .footer-grid a,body main :is(input,textarea,select){font:var(--reading)!important;letter-spacing:normal!important}
+body main :is(.eyebrow,.label,.tag,.overline,.ledger-content small){font:600 13px/1.35 var(--sans)!important;letter-spacing:.09em!important;text-transform:uppercase}
+body main .crumb,body main .crumb a,body .footer-bottom{font:500 14px/1.4 var(--sans)!important;letter-spacing:normal!important;text-transform:none}
+body main .crumb{display:flex;flex-wrap:wrap;gap:4px 8px}
+body .footer-wordmark{font-family:var(--serif);font-size:min(11vw,174px)}
+body main :is(.page-top .inside,.detail-cover-copy,.ledger-row,.contact-layout,.detail-body)>*{min-width:0}
+body main .detail-cover-copy h1{max-width:100%}
+@media(max-width:1050px){body .navlinks.open{padding-inline:var(--gutter)}}
+@media(max-width:760px){:root{--title:500 clamp(36px,10vw,55px)/1.02 var(--serif)}}
 </style></head><body><a href="#main" class="skip">Skip to content</a><div class="scroll-meter" aria-hidden="true"></div><header class="navhead"><div class="navinner"><a class="logo" href="#home" aria-label="Scheherazade home"><img id="logoimg" alt=""><span class="brand">SCHEHERAZADE.<small>MUSIC · ART · CULTURE</small></span></a><nav id="nav" class="navlinks" aria-label="Main navigation"><a href="#home" data-section="home">Home</a><a href="#events" data-section="events">Upcoming events</a><a href="#archive" data-section="archive">Archive</a><a href="#gallery" data-section="gallery">Gallery</a><a href="#about" data-section="about">About</a><a href="#contact" data-section="contact">Contact</a></nav><div class="navright"><a class="button blue" href="#events">What's on <span class="arrow">↗</span></a><button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav">Menu ☰</button></div></div></header><main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><div class="footer-grid"><div><h3>Building cultural bridges through the arts.</h3><p>A South African music organisation and arts collective exploring the stories, traditions and artistic heritage of people and cultures.</p></div><div><h3>Explore</h3><a href="#events">Upcoming events</a><a href="#archive">Archive</a><a href="#gallery">Gallery</a></div><div><h3>Connect</h3><a href="#about">About Scheherazade</a><a href="#contact">Contact / submit a query</a><a href="#article-1">Featured stories</a></div></div><div class="footer-wordmark">SCHEHERAZADE.</div><div class="footer-bottom"><span>© Scheherazade · Website design concept</span><span>Salt of the Earth tickets sold through Quicket · Other events are previews</span></div></div></footer><dialog aria-label="Preview" id="modal"><button class="dialog-close" aria-label="Close dialog" id="closemodal">×</button><div id="modalbody" class="folio"></div></dialog><script id="collections" type="application/json">
 {
   "events": [
