@@ -666,7 +666,29 @@ main .v2-home .performance-interlude{position:relative;isolation:isolate}
  main .ledger-content p{font-size:14px}
  .v2-home .pillar-visual p{font-size:clamp(17px,5vw,23px)}
 }
-</style></head><body><a href="#main" class="skip">Skip to content</a><div class="scroll-meter" aria-hidden="true"></div><header class="navhead"><div class="navinner"><a class="logo" href="#home" aria-label="Scheherazade home"><img id="logoimg" alt=""><span class="brand">SCHEHERAZADE.<small>MUSIC · ART · CULTURE</small></span></a><nav id="nav" class="navlinks" aria-label="Main navigation"><a href="#home" data-section="home">Home</a><a href="#events" data-section="events"><span class="wide-copy">Upcoming events</span><span class="phone-copy">What’s on</span></a><a href="#archive" data-section="archive">Archive</a><a href="#gallery" data-section="gallery">Gallery</a><a href="#about" data-section="about">About</a><a href="#contact" data-section="contact">Contact</a></nav><div class="navright"><a class="button blue" href="#events">What’s on</a><a class="button booking-shortcut" href="https://www.quicket.co.za/events/408671-salt-of-the-earth/#/" target="_blank" rel="noopener noreferrer" aria-label="Book Salt of the Earth on Quicket (opens in a new tab)">Book tickets ↗</a><button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav">Menu ☰</button></div></div></header><main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><div class="footer-grid"><div><h3>Building cultural bridges through the arts.</h3><p><span class="wide-copy">A South African music organisation and arts collective exploring the stories, traditions and artistic heritage of people and cultures.</span><span class="phone-copy">A South African arts collective.</span></p></div><div><h3>Explore</h3><a href="#events">Upcoming events</a><a href="#archive">Archive</a><a href="#gallery">Gallery</a></div><div><h3>Connect</h3><a href="#about">About Scheherazade</a><a href="#contact">Contact / submit a query</a><a href="#article-1">Featured stories</a></div></div><div class="footer-wordmark">SCHEHERAZADE.</div><div class="footer-bottom"><span>© Scheherazade · Website design concept</span><span>Salt of the Earth tickets sold through Quicket · Other events are previews</span></div></div></footer><dialog aria-label="Preview" id="modal"><button class="dialog-close" aria-label="Close dialog" id="closemodal">×</button><div id="modalbody" class="folio"></div></dialog><script id="collections" type="application/json">
+
+/* Space between programme entries and neighbouring sections */
+.v2-home .programme-v2{padding-block:clamp(72px,9vw,128px) clamp(84px,10vw,150px)}
+.v2-home .programme-title{margin-bottom:clamp(32px,4vw,64px)}
+.v2-home .event-ledger{row-gap:clamp(48px,6vw,88px)}
+.v2-home .event-ledger .ledger-row{row-gap:clamp(18px,2vw,28px)}
+.v2-home .event-ledger .ledger-row:first-child{row-gap:clamp(24px,3vw,42px);padding-block:clamp(28px,5vw,80px)}
+.v2-home .ledger-row:not(:first-child){padding-bottom:0;grid-template-rows:auto 1fr auto}
+.v2-home .ledger-content h3{margin:12px 0 0}
+.v2-home .ledger-content p{margin:14px 0 0}
+.v2-home .ledger-meta{margin:0;gap:16px;align-items:center}
+.v2-home .ledger-meta .circle{flex-shrink:0}
+.v2-home .archive-v2{padding-bottom:clamp(44px,5vw,76px)}
+.v2-home .gallery-v2{padding-top:clamp(44px,5vw,76px)}
+@media(max-width:760px){
+ .v2-home .performance-interlude{padding-block:64px;row-gap:32px}
+ .v2-home .journal-v2,.v2-home .gallery-v2{padding-bottom:76px}
+ .v2-home .programme-title{gap:20px}
+ .v2-home .event-ledger .ledger-row:first-child{margin-bottom:8px}
+ .v2-home .ledger-row:not(:first-child) .ledger-photo{margin-bottom:4px}
+}
+.v2-home .landing .salt-promo p.hero-times{font-weight:400!important;letter-spacing:normal}
+</style></head><body><a href="#main" class="skip">Skip to content</a><div class="scroll-meter" aria-hidden="true"></div><header class="navhead"><div class="navinner"><a class="logo" href="#home" aria-label="Scheherazade home"><img id="logoimg" alt=""><span class="brand">SCHEHERAZADE.<small>MUSIC · ART · CULTURE</small></span></a><nav id="nav" class="navlinks" aria-label="Main navigation"><a href="#home" data-section="home">Home</a><a href="#events" data-section="events"><span class="wide-copy">Upcoming events</span><span class="phone-copy">What’s on</span></a><a href="#archive" data-section="archive">Archive</a><a href="#gallery" data-section="gallery">Gallery</a><a href="#about" data-section="about">About</a><a href="#contact" data-section="contact">Contact</a></nav><div class="navright"><a class="button blue" href="#events">What’s on</a><a class="button booking-shortcut" href="https://www.quicket.co.za/events/408671-salt-of-the-earth/#/" target="_blank" rel="noopener noreferrer" aria-label="Book Salt of the Earth on Quicket (opens in a new tab)">Book tickets</a><button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav">Menu ☰</button></div></div></header><main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><div class="footer-grid"><div><h3>Building cultural bridges through the arts.</h3><p><span class="wide-copy">A South African music organisation and arts collective exploring the stories, traditions and artistic heritage of people and cultures.</span><span class="phone-copy">A South African arts collective.</span></p></div><div><h3>Explore</h3><a href="#events">Upcoming events</a><a href="#archive">Archive</a><a href="#gallery">Gallery</a></div><div><h3>Connect</h3><a href="#about">About Scheherazade</a><a href="#contact">Contact / submit a query</a><a href="#article-1">Featured stories</a></div></div><div class="footer-wordmark">SCHEHERAZADE.</div><div class="footer-bottom"><span>© Scheherazade · Website design concept</span><span>Salt of the Earth tickets sold through Quicket · Other events are previews</span></div></div></footer><dialog aria-label="Preview" id="modal"><button class="dialog-close" aria-label="Close dialog" id="closemodal">×</button><div id="modalbody" class="folio"></div></dialog><script id="collections" type="application/json">
 {
   "events": [
     {
@@ -941,14 +963,14 @@ function resources(items){
  return items.filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a class="resource" href="${encodeURI(x.url)}">${x.title} ↗</a>`).join('')
 }
 function saltTickets(event, className='primary'){
- return `<a class="${className}" href="${event.booking}" target="_blank" rel="noopener noreferrer" aria-label="Book Salt of the Earth tickets on Quicket (opens in a new tab)">Book tickets on Quicket ↗</a>`
+ return `<a class="${className}" href="${event.booking}" target="_blank" rel="noopener noreferrer" aria-label="Book Salt of the Earth tickets on Quicket (opens in a new tab)">Book tickets</a>`
 }
 function saltPromo(){
  const event=events.find(o=>o.id===4)
  return `<aside class="salt-promo" aria-label="Featured upcoming performance">
  <a href="#event-4" class="salt-thumb" aria-label="Salt of the Earth event details">${img('salt1')}</a>
  <div><small>Upcoming performance</small><a class="salt-title" href="#event-4">${event.title}</a>
- <p>${event.dateLabel} · ${event.showtimes}</p>${saltTickets(event,'salt-cta')}</div></aside>`
+ <p class="hero-times">${event.showtimes}</p>${saltTickets(event,'salt-cta')}</div></aside>`
 }
 function saltPage(){
  const event=events.find(o=>o.id===4)
