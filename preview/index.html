@@ -970,7 +970,7 @@ function saltPromo(){
  return `<aside class="salt-promo" aria-label="Featured upcoming performance">
  <a href="#event-4" class="salt-thumb" aria-label="Salt of the Earth event details">${img('salt1')}</a>
  <div><small>Upcoming performance</small><a class="salt-title" href="#event-4">${event.title}</a>
- <p class="hero-times">${event.showtimes}</p>${saltTickets(event,'salt-cta')}</div></aside>`
+ <p class="hero-times">${event.dateLabel.replace(/\s+\d{4}$/, '')}${event.runtime ? ' · '+event.runtime : ''}</p>${saltTickets(event,'salt-cta')}</div></aside>`
 }
 function saltPage(){
  const event=events.find(o=>o.id===4)
